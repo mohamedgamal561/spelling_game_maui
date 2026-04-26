@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.WelcomePage"
+             Title="WelcomePage">
+    <Grid RowDefinitions="*,Auto,Auto,Auto,*"
+      Padding="32">
+
+        
+        <Border Grid.Row="1"
+            StrokeShape="RoundRectangle 24"
+            StrokeThickness="1"
+            Padding="32,28"
+            HorizontalOptions="Center"
+            WidthRequest="260"
+            HeightRequest="220">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#378ADD" Offset="0" />
+                    <GradientStop Color="#1D9E75" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Stroke>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#378ADD" Offset="0" />
+                    <GradientStop Color="#1D9E75" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Stroke>
+
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+                <Label Text="🔤"
+                   FontSize="72"
+                   HorizontalOptions="Center" />
+                <Label Text="Welcome to"
+                   FontSize="16"
+                   TextColor="#FFFFFFCC"
+                   HorizontalOptions="Center"
+                   FontAttributes="None" />
+                <Label Text="Spelling Game"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   CharacterSpacing="1" />
+            </VerticalStackLayout>
+        </Border>
+
+      
+        <VerticalStackLayout Grid.Row="2"
+                         Spacing="6"
+                         Margin="0,28,0,0"
+                         HorizontalOptions="Center">
+            <Label Text="Are you ready?"
+               FontSize="26"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="{AppThemeBinding Light=#1C1C1E, Dark=#FFFFFF}" />
+            <Label Text="Drag the letters to spell each word!"
+               FontSize="14"
+               HorizontalOptions="Center"
+               TextColor="{AppThemeBinding Light=#8E8E93, Dark=#AEAEB2}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="3"
+            Margin="0,32,0,0"
+            HorizontalOptions="Center"
+            StrokeShape="RoundRectangle 999"
+            StrokeThickness="0"
+            Padding="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#378ADD" Offset="0" />
+                    <GradientStop Color="#1D9E75" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Button Text="🚀  Let's Play!"
+                Clicked="OnLetsPlayClicked"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                WidthRequest="220"
+                HeightRequest="54"
+                CornerRadius="27" />
+        </Border>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage">
+
+    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,*">
+
+     
+        <ScrollView Grid.Row="0" Grid.ColumnSpan="2"
+                 Orientation="Horizontal"
+                 HorizontalScrollBarVisibility="Never"
+                 Padding="12,10">
+            <HorizontalStackLayout x:Name="WordSelectorLayout" Spacing="8" />
+        </ScrollView>
+
+    
+        <Grid Grid.Row="1" Grid.Column="0"
+           RowDefinitions="*,Auto,Auto,Auto"
+           Padding="20"
+           RowSpacing="16">
+
+       
+            <Border Grid.Row="0"
+                 BackgroundColor="{AppThemeBinding Light=#F2F2F7, Dark=#2C2C2E}"
+                 StrokeShape="RoundRectangle 16"
+                 Stroke="{AppThemeBinding Light=#E5E5EA, Dark=#3A3A3C}"
+                 StrokeThickness="1"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center"
+                 WidthRequest="180"
+                 HeightRequest="180">
+                <Label x:Name="ImageEmoji"
+                    Text="🐱"
+                    FontSize="80"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+            </Border>
+
+  
+            <Label Grid.Row="1"
+                x:Name="WordLabel"
+                Text="CAT"
+                FontSize="22"
+                FontAttributes="Bold"
+                CharacterSpacing="4"
+                TextColor="{AppThemeBinding Light=#8E8E93, Dark=#AEAEB2}"
+                HorizontalOptions="Center" />
+
+        
+            <ProgressBar Grid.Row="2"
+                      x:Name="ProgressBar"
+                      Progress="0"
+                      ProgressColor="#1D9E75"
+                      HeightRequest="6"
+                      HorizontalOptions="Fill" />
+
+           
+            <HorizontalStackLayout Grid.Row="3"
+                                x:Name="EntrySlots"
+                                Spacing="6"
+                                HorizontalOptions="Center" />
+        </Grid>
+
+   
+        <BoxView Grid.Row="1" Grid.Column="0"
+              WidthRequest="1"
+              BackgroundColor="{AppThemeBinding Light=#E5E5EA, Dark=#3A3A3C}"
+              HorizontalOptions="End"
+              VerticalOptions="Fill" />
+
+       
+        <Grid Grid.Row="1" Grid.Column="1"
+           RowDefinitions="Auto,*"
+           Padding="16"
+           RowSpacing="10">
+
+            <Label Grid.Row="0"
+                Text="DRAG A LETTER"
+                FontSize="11"
+                FontAttributes="Bold"
+                CharacterSpacing="1"
+                TextColor="{AppThemeBinding Light=#8E8E93, Dark=#AEAEB2}" />
+
+            <ScrollView Grid.Row="1">
+                <FlexLayout x:Name="AlphabetGrid"
+                         Wrap="Wrap"
+                         JustifyContent="Start"
+                         AlignItems="Start"
+                         Direction="Row" />
+            </ScrollView>
+        </Grid>
+
+     
+        <Grid Grid.RowSpan="2" Grid.ColumnSpan="2"
+           x:Name="CelebrationOverlay"
+           IsVisible="False"
+           BackgroundColor="#80000000"
+           ZIndex="100">
+            <Border x:Name="CelebrationCard" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2C2C2E}"
+                 StrokeShape="RoundRectangle 20"
+                 Stroke="{AppThemeBinding Light=#E5E5EA, Dark=#3A3A3C}"
+                 StrokeThickness="1"
+                 Padding="40,32"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center"
+                 MinimumWidthRequest="260">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Label Text="🎉" FontSize="64" HorizontalOptions="Center" />
+                    <Label Text="Bravo! Well done!"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=#1C1C1E, Dark=#FFFFFF}"
+                        HorizontalOptions="Center" />
+                    <Label x:Name="BravoSubLabel"
+                        Text="You spelled the word correctly!"
+                        FontSize="14"
+                        TextColor="{AppThemeBinding Light=#8E8E93, Dark=#AEAEB2}"
+                        HorizontalOptions="Center" />
+                    <Button Text="Next word →"
+                         Clicked="OnNextWordClicked"
+                         BackgroundColor="#378ADD"
+                         TextColor="White"
+                         CornerRadius="24"
+                         FontSize="15"
+                         Padding="24,10"
+                         HorizontalOptions="Center"
+                         Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
